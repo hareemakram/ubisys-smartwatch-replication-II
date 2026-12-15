@@ -16,6 +16,35 @@ recording is compared with the original data.
 | Midterm presentation | Week of 21 December 2026 |
 | Final presentation | Week of 1 February 2027 |
 
+## Results so far
+On lab day 2 (14 December 2026) the jogging window was replayed three times with the watch on the print head.
+
+| Run | Settings | Strength vs original | Watch x vs printer X | Watch y vs printer −Y |
+|---|---|---|---|---|
+| REPLAY1 | size 30 mm, 4x slower | 1/267 | r ≈ 0 (too weak to detect) | r ≈ 0 |
+| REPLAY2 | size 50 mm, 2x slower | 1/40 | r = 0.47 | r = 0.30 |
+| REPLAY3 | size 25 mm, real speed | 1/20 | **r = 0.70** | **r = 0.59** |
+
+At real speed (REPLAY3) the watch on the printer reproduced the jogging motion on both axes and showed the arm-swing (1.24 Hz)
+and step (2.48 Hz) rhythms of the original recording. Full write-up: [docs/lab_day_2_results.md](docs/lab_day_2_results.md).
+
+![Original jogging vs watch on the printer, REPLAY3](results/original_vs_watch_replay3.png)
+
+## Videos
+<!-- Add the lab day 2 replay videos here. -->
+Videos of the printer replays (lab day 2, 14 December 2026) will be added here.
+
+## How to run
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python replicator/pick_activity.py data/raw/sbj_22.csv --activity "jogging"   # Step 1 (needs the WEAR file in data/raw/)
+python replicator/make_gcode.py data/selected/jogging_sbj22_1025s.csv --size 25 --slow 1   # Steps 2 and 3
+python replicator/compare_replays.py   # Step 4: compare the watch recordings with the planned path
+```
+Run every command from the repository folder. The ready G-code files are in `gcode/`: `TEST1.gcode` (small test square)
+and `REPLAY1` to `REPLAY3` (the three runs above).
+
 ## Repository structure
 | Folder | Contents |
 |---|---|
