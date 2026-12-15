@@ -35,16 +35,13 @@ and step (2.48 Hz) rhythms of the original recording. Full write-up: [docs/lab_d
 
 https://github.com/user-attachments/assets/031dbc19-3149-47db-a8d4-322acd0f7c06
 
-**Replay2**
+**REPLAY2**
 
 https://github.com/user-attachments/assets/0c45f79a-acbb-423c-a988-82804ba20b3d
 
-**Replay3**
-
+**REPLAY3**
 
 https://github.com/user-attachments/assets/c77a8480-9c22-4e7c-aff4-97f6c3f494ab
-
-
 
 ## How to run
 ```bash
