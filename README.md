@@ -27,8 +27,9 @@ recording is compared with the original data.
 | `docs/` | Plan, data choice, meeting notes, slides |
 
 ## Team
-This is a solo project.
+This is a two-person project. Both members present the midterm and final presentations.
 
 | Member | Roles |
 |---|---|
-| Hareem Akram ([@hareemakram](https://github.com/hareemakram)) | All roles: data and preprocessing, G-Code generation, printer and hardware, watch recording, testing and comparison, documentation and presentation |
+| Hareem Akram ([@hareemakram](https://github.com/hareemakram)) | Data and preprocessing, G-Code generation, printer and hardware, watch recording, testing and comparison, documentation |
+| Joel Zoleko ([@Joel-Zoleko](https://github.com/Joel-Zoleko)) | Research and background (WEAR dataset, related work, why the replay works); testing and future runs (repeat runs, improvements before the final such as a faster sampling rate or another activity) |

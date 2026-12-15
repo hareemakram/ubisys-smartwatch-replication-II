@@ -1,9 +1,9 @@
 # Smartwatch motion replay on a 3D printer
 
-Hareem Akram ([@hareemakram](https://github.com/hareemakram)) · Ubiquitous Systems Lab, University of Siegen, Winter Semester 2026/27 · last updated 15 Dec 2026
+Hareem Akram ([@hareemakram](https://github.com/hareemakram)) and Joel Zoleko ([@Joel-Zoleko](https://github.com/Joel-Zoleko)) · Ubiquitous Systems Lab, University of Siegen, Winter Semester 2026/27 · last updated 15 Dec 2026
 
 ## Summary
-This is a solo project by Hareem Akram: take one activity's wrist accelerometer recording from the WEAR dataset, turn its x and y signals into a 2D path, and make a 3D printer move a Bangle.js watch along that path so the watch measures the same motion again. The chosen activity is **jogging** (subject 22, right wrist; see `docs/data_choice.md`). The midterm is the week of 21 December 2026 and the final the week of 1 February 2027.
+This is a two-person project by Hareem Akram and Joel Zoleko: take one activity's wrist accelerometer recording from the WEAR dataset, turn its x and y signals into a 2D path, and make a 3D printer move a Bangle.js watch along that path so the watch measures the same motion again. The chosen activity is **jogging** (subject 22, right wrist; see `docs/data_choice.md`). The midterm is the week of 21 December 2026 and the final the week of 1 February 2027.
 
 What changed from the original plan ([earlier PROJECT_PLAN.md](https://github.com/hareemakram/ubisys-smartwatch-replication-II/blob/1f8644a/docs/PROJECT_PLAN.md)):
 - **No own recordings.** The input is an existing CSV from the [WEAR Dataset](https://ubi29.informatik.uni-siegen.de/wear_dataset/), not data recorded with our watch app.
@@ -23,7 +23,7 @@ The professor confirmed the watch and the printer, and that no holder is needed 
 
 **Laptop or microcontroller.** Run the Python pipeline on the laptop and send the finished G-code to the printer over USB with Pronterface, or play it from the printer's SD card when one is available. The processing happens once, offline, and the Ultimaker 2 already has its own controller that executes the moves, so a microcontroller would add work without making the replay better. If the course expects a microcontroller part (the slides stress microcontroller work for self-proposed projects), the add-on with the least risk is a Raspberry Pi that streams the file to the printer over USB as a plug-and-go box, built only after the main result works.
 ## Team roles
-This is a solo project. Hareem Akram ([@hareemakram](https://github.com/hareemakram)) is the only contributor and does every role.
+This is a two-person project. Hareem Akram ([@hareemakram](https://github.com/hareemakram)) leads the data, code, printer and watch work. Joel Zoleko ([@Joel-Zoleko](https://github.com/Joel-Zoleko)) covers research and background, and repeat testing and future runs. Both present the midterm and final presentations.
 | Role	| Responsible for	| Main outputs	| Member |
 |---|---|---|---|
 | Data and preprocessing (Steps 1 and 2)	| Activity choice, WEAR data, path planning	| Ranking script, `docs/data_choice.md`, `preprocess.py`	| Hareem Akram |
@@ -31,7 +31,10 @@ This is a solo project. Hareem Akram ([@hareemakram](https://github.com/hareemak
 | Printer and hardware	| Printer setup, mounting the watch, sending G-code, safety	| Printer limits in docs, dry-run videos	| Hareem Akram |
 | Watch and recording	| Bangle.js 1 logging during replays	| `watch/` code, recordings in `data/replay/`	| Hareem Akram |
 | Testing and comparison (Step 4)	| Original vs replay, metrics, plots	| `compare.py`, plots and metrics in `results/`	| Hareem Akram |
-| Documentation and presentation	| README, plan, slides, demo video	| Midterm and final presentations	| Hareem Akram |
+| Research and background	| WEAR dataset, related work, why the replay works (scaling, filtering, printer limits)	| Background slides, notes in `docs/`	| Joel Zoleko |
+| Testing and future runs	| Repeat runs, improvements before the final (such as a faster sampling rate or another activity)	| Repeat-run results in `results/`, list of improvements	| Joel Zoleko |
+| Documentation	| README, plan, slides, demo video	| Repository docs and slide deck	| Hareem Akram |
+| Presentation	| Midterm and final presentations	| Both presentations	| Hareem Akram and Joel Zoleko |
 
 The lab meetup is every Tuesday, so printer and watch work happens on lab days. Code and analysis happen between lab days, so each lab day starts with a G-code file ready to run.
 ## How the system works
@@ -145,7 +148,7 @@ echo "data/raw/" >> .gitignore
 curl -o data/raw/sbj_22.csv https://ubi29.informatik.uni-siegen.de/wear_dataset/raw/inertial/50hz/sbj_22.csv
 ```
 Checklist
-- [x] Update the repo README and `docs/PROJECT_PLAN.md` for the solo scope (one person, WEAR data, x and y only, no printing)
+- [x] Update the repo README and `docs/PROJECT_PLAN.md` for the current scope (two-person team, WEAR data, x and y only, no printing)
 - [ ] Ask the professor the remaining open questions below
 - [ ] Book time on the Ultimaker 2+ and read its motion limits over USB
 - [ ] Download one or two subject files into `data/raw/` (kept out of git)
@@ -189,7 +192,7 @@ y = acc_to_pos(band_pass(win.ay.values * 9810))
 | The watch loosens or tilts on the print head    | Fix it firmly and flat; run the axis calibration file at the start of every session |
 | Gravity removal also removes slow real motion	| Keep the cut-off low (about 0.3 Hz); state the limit in the results |
 | Watch comes loose or the head hits the frame	| Firm mount, bed limits checked in code, slow first runs, hand on the power switch |
-| One person, little slack before the midterm	| Aim first at one working, filmed replay; everything else is optional |
+| Small team, little slack before the midterm	| Aim first at one working, filmed replay; everything else is optional |
 ## Open questions for the professor
 Answered: Bangle.js 1 for the watch, Ultimaker 2+ for the printer, and no holder is needed (the watch stays on the print head). Still open:
 1. Laptop or microcontroller: is a laptop plus SD card acceptable, or does grading expect a microcontroller part?
