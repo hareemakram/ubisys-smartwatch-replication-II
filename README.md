@@ -31,8 +31,20 @@ and step (2.48 Hz) rhythms of the original recording. Full write-up: [docs/lab_d
 ![Original jogging vs watch on the printer, REPLAY3](results/original_vs_watch_replay3.png)
 
 ## Videos
-<!-- Add the lab day 2 replay videos here. -->
-Videos of the printer replays (lab day 2, 14 December 2026) will be added here.
+**REPLAY1
+
+https://github.com/user-attachments/assets/031dbc19-3149-47db-a8d4-322acd0f7c06
+
+**Replay2
+
+https://github.com/user-attachments/assets/0c45f79a-acbb-423c-a988-82804ba20b3d
+
+**Replay3
+
+
+https://github.com/user-attachments/assets/c77a8480-9c22-4e7c-aff4-97f6c3f494ab
+
+
 
 ## How to run
 ```bash
