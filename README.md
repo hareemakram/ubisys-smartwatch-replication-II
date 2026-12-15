@@ -31,15 +31,15 @@ and step (2.48 Hz) rhythms of the original recording. Full write-up: [docs/lab_d
 ![Original jogging vs watch on the printer, REPLAY3](results/original_vs_watch_replay3.png)
 
 ## Videos
-**REPLAY1**
+**REPLAY1** (size 30 mm, 4x slower)
 
 https://github.com/user-attachments/assets/031dbc19-3149-47db-a8d4-322acd0f7c06
 
-**REPLAY2**
+**REPLAY2** (size 50 mm, 2x slower)
 
 https://github.com/user-attachments/assets/0c45f79a-acbb-423c-a988-82804ba20b3d
 
-**REPLAY3**
+**REPLAY3** (size 25 mm, real speed)
 
 https://github.com/user-attachments/assets/c77a8480-9c22-4e7c-aff4-97f6c3f494ab
 
@@ -48,21 +48,22 @@ https://github.com/user-attachments/assets/c77a8480-9c22-4e7c-aff4-97f6c3f494ab
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python replicator/pick_activity.py data/raw/sbj_22.csv --activity "jogging"   # Step 1 (needs the WEAR file in data/raw/)
-python replicator/make_gcode.py data/selected/jogging_sbj22_1025s.csv --size 25 --slow 1   # Steps 2 and 3
-python replicator/compare_replays.py   # Step 4: compare the watch recordings with the planned path
+python replicator/make_gcode.py data/selected/jogging_sbj22_1025s.csv --size 25 --slow 1   # Steps 2 and 3: path and G-code
+python replicator/compare_replays.py   # Step 5: compare the watch recordings with the planned path
 ```
-Run every command from the repository folder. The ready G-code files are in `gcode/`: `TEST1.gcode` (small test square)
-and `REPLAY1` to `REPLAY3` (the three runs above).
+Run every command from the repository folder. `make_gcode.py` names its output after the settings; the files used in the lab were renamed to
+`REPLAY1` to `REPLAY3` and are in `gcode/` together with `TEST1.gcode` (small test square). They were sent to the printer from the laptop
+over USB with Pronterface, while the watch streamed its data to the Espruino Web IDE (see [watch/](watch/README.md)).
 
 ## Repository structure
 | Folder | Contents |
 |---|---|
 | `data/` | Chosen WEAR data window (`data/selected/`) and watch recordings from replays (`data/replay/`); raw WEAR files are not committed |
-| `replicator/` | Python scripts: preprocessing, CSV to G-Code, comparison and plots |
-| `gcode/` | Generated G-Code files |
+| `replicator/` | Python scripts: activity choice (`pick_activity.py`), path and G-Code (`make_gcode.py`), comparison and plots (`compare_replay.py`, `compare_replays.py`, `original_vs_watch.py`) |
+| `gcode/` | G-Code used in the lab: `TEST1` and `REPLAY1` to `REPLAY3` |
 | `results/` | Plots and comparison results |
-| `watch/` | Espruino (JavaScript) code for logging on the Bangle.js |
-| `docs/` | Plan, data choice, meeting notes, slides |
+| `watch/` | How the Bangle.js recording was done (streamed to the Espruino Web IDE) |
+| `docs/` | Plan, data choice, lab day 2 results |
 
 ## Team
 This is a two-person project. Both members present the midterm and final presentations.
