@@ -1,43 +1,47 @@
-Smartwatch motion replay on a 3D printer
-Dec 6, 2026 · @reem
+# Smartwatch motion replay on a 3D printer
+
+Hareem Akram ([@hareemakram](https://github.com/hareemakram)) · Ubiquitous Systems Lab, University of Siegen, Winter Semester 2026/27 · last updated 15 Dec 2026
+
 ## Summary
-The project is now a two-person job for Hareem Akram and Joel Zoleko: take one activity's wrist accelerometer recording from the WEAR dataset, turn its x and y signals into a 2D path, and make a 3D printer move a watch along that path so the watch measures the same motion again. Hareem leads the data and code side and Joel the printer and watch side (see Who does what). The midterm is the week of 21 December 2026 and the final the week of 1 February 2027.
-What changed from the original three-person plan ([PROJECT_PLAN.md](https://github.com/Joel-Zoleko/ubisys-smartwatch-replication-II/edit/main/docs/PROJECT_PLAN.md)):
+This is a solo project by Hareem Akram: take one activity's wrist accelerometer recording from the WEAR dataset, turn its x and y signals into a 2D path, and make a 3D printer move a Bangle.js watch along that path so the watch measures the same motion again. The chosen activity is **jogging** (subject 22, right wrist; see `docs/data_choice.md`). The midterm is the week of 21 December 2026 and the final the week of 1 February 2027.
+
+What changed from the original plan ([earlier PROJECT_PLAN.md](https://github.com/hareemakram/ubisys-smartwatch-replication-II/blob/1f8644a/docs/PROJECT_PLAN.md)):
 - **No own recordings.** The input is an existing CSV from the [WEAR Dataset](https://ubi29.informatik.uni-siegen.de/wear_dataset/), not data recorded with our watch app.
 - **One activity, x and y only.** The professor asked for one set of x,y series for one activity. The z axis and multi-activity support are out of scope.
 - **No printing.** The printer is only a motion stage. The nozzle and bed stay cold.
-- **Watch on the print head.** The watch is strapped to the print head, which moves in X and Y.
+- **Watch on the print head.** The watch is fixed flat on the print head, which moves in X and Y. No separate holder is needed.
 - **Position-based method.** The old plan's main method was a rhythm-only approximation. The new task asks to reproduce the series itself, so the main method is now acceleration to position (with drift correction), which the old plan had as its stretch goal.
 - **Noise is optional.** User-defined noise was in the original brief but not in the professor's new instruction. It moves to nice-to-have until confirmed.
 ## Hardware decisions
-The professor confirmed the watch, the printer and that the holder is ours to make; where the program runs is left open.
+The professor confirmed the watch and the printer, and that no holder is needed because the watch stays on the print head. The professor left open where the program runs; this plan uses the laptop.
 | Item	| Decision	| What it means for the plan |
 |---|---|---|
 | Watch	| Bangle.js 1	| Same watch family as the WEAR recordings, so axes and units (g) line up closely |
-| Printer	| Ultimaker 2	| 223 × 223 × 205 mm build volume, travel up to 350 mm/s, runs files stand-alone from an SD card ([user manual](https://um-support-files.ultimaker.com/manuals/user-manual/UM2/Ultimaker%202%20-%20User%20manual%20EN%20v2.1.pdf)) |
-| Watch holder	| We 3D print it	| Design and print it in week 2, before the first watch tests |
-| Where the program runs	| Not decided	| Recommendation below: laptop plus SD card
+| Printer	| Ultimaker 2+	| 223 × 223 × 205 mm build volume, travel up to 350 mm/s ([user manual](https://um-support-files.ultimaker.com/manuals/user-manual/UM2/Ultimaker%202%20-%20User%20manual%20EN%20v2.1.pdf)) |
+| Watch mounting	| On the print head, no holder	| The watch is fixed flat on the print head with its edges parallel to X and Y |
+| Where the program runs	| Laptop	| G-code is generated on the laptop and sent to the printer over USB with Pronterface (an SD card also works) |
 
-**Laptop or microcontroller.** Run the Python pipeline on the laptop and play the finished G-code from the printer's SD card. The processing happens once, offline, and the Ultimaker 2 already has its own controller that executes the moves, so a microcontroller would add work without making the replay better. If the course expects a microcontroller part (the slides stress microcontroller work for self-proposed projects), the add-on with the least risk is a Raspberry Pi that streams the file to the printer over USB as a plug-and-go box, built only after the main result works.
+**Laptop or microcontroller.** Run the Python pipeline on the laptop and send the finished G-code to the printer over USB with Pronterface, or play it from the printer's SD card when one is available. The processing happens once, offline, and the Ultimaker 2 already has its own controller that executes the moves, so a microcontroller would add work without making the replay better. If the course expects a microcontroller part (the slides stress microcontroller work for self-proposed projects), the add-on with the least risk is a Raspberry Pi that streams the file to the printer over USB as a plug-and-go box, built only after the main result works.
+## Team roles
+This is a solo project. Hareem Akram ([@hareemakram](https://github.com/hareemakram)) is the only contributor and does every role.
+| Role	| Responsible for	| Main outputs	| Member |
+|---|---|---|---|
+| Data and preprocessing (Steps 1 and 2)	| Activity choice, WEAR data, path planning	| Ranking script, `docs/data_choice.md`, `preprocess.py`	| Hareem Akram |
+| G-code generation (Step 3)	| CSV to G-code, safety limits	| `to_gcode.py`, files in `gcode/`	| Hareem Akram |
+| Printer and hardware	| Printer setup, mounting the watch, sending G-code, safety	| Printer limits in docs, dry-run videos	| Hareem Akram |
+| Watch and recording	| Bangle.js 1 logging during replays	| `watch/` code, recordings in `data/replay/`	| Hareem Akram |
+| Testing and comparison (Step 4)	| Original vs replay, metrics, plots	| `compare.py`, plots and metrics in `results/`	| Hareem Akram |
+| Documentation and presentation	| README, plan, slides, demo video	| Midterm and final presentations	| Hareem Akram |
 
-**Watch holder.** Measure the Bangle.js 1 body and the Ultimaker 2 print head. Model a cradle that holds the watch flat with its edges parallel to X and Y, fastens to the head with screws or zip ties, and keeps the nozzle and fans clear. OpenSCAD, Tinkercad or Fusion all work. Print it in PLA on the same Ultimaker 2 as a normal print, separate from the cold replay runs. Keep it light, because extra mass on the head makes fast moves less accurate, and plan for two print iterations.
-## Who does what
-The split follows the original roles: Hareem owns the data and Python pipeline, Joel owns the printer, holder and watch. Both work on testing, results and slides, and both should commit regularly because the GitHub page is graded.
-| Area	| Owner	| Main outputs |
-|---|---|---|
-| Activity choice and preprocessing (Steps 1 and 2)	| Hareem	| Ranking notebook, `data_choice.md`, `preprocess.py` |
-| G-code generator (Step 3)	| Hareem	| `to_gcode.py`, files in `gcode/` |
-| Printer setup, limits, dry runs	| Joel	| Printer limits noted in docs, dry-run videos |
-| Watch holder	| Joel	| Holder model file and printed holder |
-| Bangle.js 1 logger app	| Joel	| `watch/` app, recordings in `data/replay/` |
-| Comparison and metrics (Step 4)	| Hareem	| `compare.py`, plots and metrics in `results/` |
-| Questions to the professor, README, slides, demo video	| Both    | Midterm and final presentations |
-
-The lab meetup is every Tuesday, so all printer and watch work is planned for Tuesdays: 8 December (measure the print head and watch, check the printer's SD card and limits, ask the professor the open questions in person) and 15 December (first cold dry run, the last lab day before the midterm). Code and analysis happen between lab days, so each Tuesday starts with a G-code file ready to run.
+The lab meetup is every Tuesday, so printer and watch work happens on lab days. Code and analysis happen between lab days, so each lab day starts with a G-code file ready to run.
 ## How the system works
 The whole project is one pipeline of five steps, all in Python except the printer run and the watch logger.
-[embedded content: pipeline · 5 steps, 1 tuning loop]
-Steps 1 to 3 run on a laptop and can be finished before any lab time. Steps 4 and 5 need the printer and a watch, and the comparison feeds back into the scaling and filter settings of Step 2.
+1. Pick the activity and data window (WEAR dataset)
+2. Preprocess acceleration into a printable path
+3. Generate G-code with timed moves
+4. Replay on the printer with the watch on the print head
+5. Compare the watch recording with the original, and tune
+Steps 1 to 3 run on the laptop and can be finished before any lab time. Steps 4 and 5 need the printer and a watch, and the comparison feeds back into the scaling and filter settings of Step 2.
 ## Step 1: Pick the activity and file
 Pick by measurement, not by name: the right activity is the one whose wrist motion fits on the printer bed at a speed the printer can follow. Do this in a notebook in the first two days.
 **What the dataset holds.** [The 50 Hz folder](https://ubi29.informatik.uni-siegen.de/wear_dataset/raw/inertial/50hz/) has one CSV per subject, `sbj_0.csv` to `sbj_23.csv`, 22 to 46 MB each. According to the [WEAR paper](https://arxiv.org/html/2304.05088v4), four Bangle.js watches sat on both wrists and both ankles in a fixed orientation, sampling 3-axis acceleration at 50 Hz with a ±8 g range. Each participant did 18 workout activities (running, stretching and strength exercises) for about 90 seconds each, and gaps between activities carry a NULL label. Read the CSV header before writing any code; expect one column per limb and axis (such as `right_arm_acc_x`) plus a `label` column.
@@ -71,7 +75,7 @@ G-code has no timestamps, so timing comes from feed rates: each 20 ms sample bec
 - **Footer.** Pause, return to centre, `M400`, `M84` to release the motors.
 - **Planner effects.** Firmware smooths corners (jerk or junction deviation) and looks ahead a limited number of moves, so real timing will differ slightly. If 50 moves per second stutter, downsample the path to 25 Hz and test again. Run the file from the printer's own storage (USB stick or SD) rather than streaming over USB to avoid buffer gaps.
 - **Dry runs first.** Open the file in a G-code viewer to check the path shape and estimated duration. Then run it on the printer with no watch, first with k = 4 (four times slower) and an amplitude of half, then at the target settings.
-On the Ultimaker 2, copy the file to the SD card and start it from the printer's menu. Its firmware is a Marlin variant, so the `M201` and `M204` lines should apply, but read back the active limits over USB (for example with Pronterface and `M503`) before trusting them. Keep the path inside about X and Y 20 to 200 mm. Leave out the `;FLAVOR:UltiGCode` header that Cura adds for this printer, because in that mode the printer runs its own heat-up sequence; write plain Marlin-style G-code and watch the first run to confirm nothing heats.
+On the Ultimaker 2+, send the file from the laptop over USB with Pronterface, or copy it to an SD card and start it from the printer's menu. Its firmware is a Marlin variant, so the `M201` and `M204` lines should apply, but read back the active limits over USB (for example with Pronterface and `M503`) before trusting them. Keep the path inside about X and Y 20 to 200 mm. Leave out the `;FLAVOR:UltiGCode` header that Cura adds for this printer, because in that mode the printer runs its own heat-up sequence; write plain Marlin-style G-code and watch the first run to confirm nothing heats.
 ```gcode
 ; replay: <activity>, sbj<N>, window <start>s, s=0.40, k=1.0
 G21
@@ -96,7 +100,7 @@ M84
 ```
 ## Step 4: Validate with the watch on the print head
 The replay counts as a success when the watch's recorded x and y acceleration, after the same filtering and the s / k² correction, matches the original window in shape and rhythm.
-- **Mounting.** Fit the watch into the printed holder on the Ultimaker 2 print head, screen up, so its x and y axes line up with the printer's X and Y. Keep cables and the strap clear of the frame and of the end stops. Since the head only translates, gravity stays on the watch's z axis and x and y see only the motion.
+- **Mounting.** Fix the watch flat on the Ultimaker 2+ print head, screen up, so its x and y axes line up with the printer's X and Y. Keep cables and the strap clear of the frame and of the end stops. Since the head only translates, gravity stays on the watch's z axis and x and y see only the motion.
 - **Axis check.** Run a calibration file: 5 slow X moves, pause, 5 slow Y moves. Confirm which watch axis responds to which printer axis and with which sign, and fix the mapping in code before any real run.
 - **Recording.** Use a small Espruino app on the Bangle.js 1 that logs `t, x, y, z` from `Bangle.on('accel', ...)` at 50 Hz (`Bangle.setPollInterval(20)`) to a file in Storage, started by a button press before the G-code starts. Download the file through the Espruino Web IDE into `data/replay/`. If the watch's sample rate drifts (the WEAR authors saw about 48 Hz), resample by timestamp to exactly 50 Hz.
 - **Comparison** (`replicator/compare.py`):
@@ -116,12 +120,11 @@ The replay counts as a success when the watch's recorded x and y acceleration, a
 These targets are starting points to propose to the professor, not fixed requirements. Run each configuration three times and report the spread.
 ## Milestones
 The midterm goal is a filmed printer replay of the chosen window, even if it is slowed down and not yet validated with the watch. Watch validation and tuning follow in January.
-[embedded content: milestones · Dec 7 2026 to Feb 1 2027]
 | Milestone    | Done when |
 |---|---|
 | Pick activity	| Activity ranking plot and `docs/data_choice.md` committed |
 | Preprocess to path	| Planned path passes the bed, speed and acceleration checks in simulation | 
-| G-code, dry runs	| Printer runs the file cold without the watch; video recorded; first holder printed |
+| G-code, dry runs	| Printer runs the file cold without the watch; video recorded |
 | Midterm	| Slides show data choice, pipeline, path plots and the replay video |
 | First watch replay	| Watch recording of a replay downloaded and aligned with the original |
 | Tune and measure	| Metrics table for at least two settings of s and k, three runs each |
@@ -133,7 +136,7 @@ By the end of the first week there should be a chosen data window, a working pat
 
 **Set up (day 1)**
 ```bash
-git clone https://github.com/Joel-Zoleko/ubisys-smartwatch-replication-II.git
+git clone https://github.com/hareemakram/ubisys-smartwatch-replication-II.git
 cd ubisys-smartwatch-replication-II
 python -m venv .venv && source .venv/bin/activate
 pip install numpy pandas scipy matplotlib jupyter
@@ -142,9 +145,9 @@ echo "data/raw/" >> .gitignore
 curl -o data/raw/sbj_22.csv https://ubi29.informatik.uni-siegen.de/wear_dataset/raw/inertial/50hz/sbj_22.csv
 ```
 Checklist
-- [ ] Update the repo README and `docs/PROJECT_PLAN.md` for the solo scope (one person, WEAR data, x and y only, no printing)
-- [ ] Ask the professor the remaining open questions below, and measure the print head and the Bangle.js 1 for the holder
-- [ ] Book time on the Ultimaker 2, check it has an SD card, and read its motion limits over USB
+- [x] Update the repo README and `docs/PROJECT_PLAN.md` for the solo scope (one person, WEAR data, x and y only, no printing)
+- [ ] Ask the professor the remaining open questions below
+- [ ] Book time on the Ultimaker 2+ and read its motion limits over USB
 - [ ] Download one or two subject files into `data/raw/` (kept out of git)
 - [ ] Notebook `01_explore.ipynb`: header, labels, seconds per activity, plots of right-wrist x and y
 - [ ] Rank activities by frequency and needed displacement (Step 1) and pick one window
@@ -183,12 +186,12 @@ y = acc_to_pos(band_pass(win.ay.values * 9810))
 | --- | --- |
 | Human wrist accelerations exceed what the printer can do	| Pick a slow activity; scale amplitude (s) and, if needed, time (k); report the factors honestly |
 | The printer firmware ignores acceleration settings or smooths the path	| Measure the real limits with test moves; downsample to 25 Hz; compare planned and recorded motion |
-| The printed holder loosens or tilts the watch    | Thick PLA walls plus zip ties; run the axis calibration file at the start of every session |
+| The watch loosens or tilts on the print head    | Fix it firmly and flat; run the axis calibration file at the start of every session |
 | Gravity removal also removes slow real motion	| Keep the cut-off low (about 0.3 Hz); state the limit in the results |
 | Watch comes loose or the head hits the frame	| Firm mount, bed limits checked in code, slow first runs, hand on the power switch |
-| Two people, little slack before the midterm	| Week 1 and 2 aim only at one working, filmed replay; everything else is optional |
+| One person, little slack before the midterm	| Aim first at one working, filmed replay; everything else is optional |
 ## Open questions for the professor
-Answered: Bangle.js 1 for the watch, Ultimaker 2 for the printer, and the holder is ours to 3D print. Still open:
+Answered: Bangle.js 1 for the watch, Ultimaker 2+ for the printer, and no holder is needed (the watch stays on the print head). Still open:
 1. Laptop or microcontroller: is a laptop plus SD card acceptable, or does grading expect a microcontroller part?
 2. Is any activity preferred, or is the choice free if it is justified?
 3. Is slowing the replay down (time scaling) acceptable, or must it play at real speed with smaller amplitude only?
@@ -210,5 +213,5 @@ docs/              plan, data choice, meeting notes, slides
 - [WEAR raw inertial data, 50 Hz](https://ubi29.informatik.uni-siegen.de/wear_dataset/raw/inertial/50hz/) (file list and sizes)
 - [WEAR project page](https://mariusbock.github.io/wear/) (Bangle.js watches on wrists and ankles, 50 Hz, ±8 g)
 - [WEAR paper, arXiv 2304.05088](https://arxiv.org/html/2304.05088v4) (90 s per activity, NULL label, resampling)
-- [Project repository](https://github.com/Joel-Zoleko/ubisys-smartwatch-replication-II) and the earlier PROJECT_PLAN.md
+- [Project repository](https://github.com/hareemakram/ubisys-smartwatch-replication-II) and the earlier PROJECT_PLAN.md
 - Course slides, Ubiquitous Systems Lab weeks 1a and 1b (dates, grading, project brief)
